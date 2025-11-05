@@ -6,6 +6,7 @@
 
 #include "all_to_all/internode.h"
 #include "core/utils.h"
+#include <iostream>
 
 using namespace pplx;
 

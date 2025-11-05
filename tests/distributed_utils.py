@@ -31,6 +31,7 @@ class ProcessGroupInfo:
 
 
 def _worker_parallel_launch(
+    id_: int,
     local_rank: int,
     world_size: int,
     world_local_size: int,
@@ -119,11 +120,13 @@ def parallel_launch_from_env(
     world_size = int(os.environ["WORLD_SIZE"])
     world_local_size = int(os.environ["WORLD_LOCAL_SIZE"])
     node_rank = int(os.environ["NODE_RANK"])
+    local_rank = int(os.environ["LOCAL_RANK"])
     assert "MASTER_ADDR" in os.environ
     assert "MASTER_PORT" in os.environ
     spawn(
         _worker_parallel_launch,
         args=(
+            local_rank,
             world_size,
             world_local_size,
             node_rank,
@@ -131,6 +134,7 @@ def parallel_launch_from_env(
             worker,
         )
         + args,
-        nprocs=world_local_size,
+        #nprocs=world_local_size,
+        nprocs=1,
         join=True,
     )

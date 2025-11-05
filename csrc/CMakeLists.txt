@@ -54,6 +54,19 @@ endfunction()
 add_subdirectory(all_to_all)
 add_subdirectory(core)
 
+#function(enable_nvshmem_device_link target)
+#  # Link the NVSHMEM host + device imported targets normally
+#  target_link_libraries(${target} PRIVATE nvshmem::nvshmem_host nvshmem::nvshmem_device)
+#
+#  # Tell nvlink (device-link step) to keep objects from static archives
+#  target_link_options(${target} PRIVATE
+#    $<DEVICE_LINK:--verbose>
+#  )
+#
+#  # (Optional) ensure CUDA device link is actually enabled
+#  set_property(TARGET ${target} PROPERTY CUDA_SEPARABLE_COMPILATION ON)
+#endfunction()
+
 # Main shared library
 add_library(pplx_kernels SHARED
     bindings/all_to_all_ops.cpp
@@ -74,3 +87,5 @@ set_target_properties(pplx_kernels PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../src/pplx_kernels
     CUDA_SEPARABLE_COMPILATION ON
 )
+#enable_nvshmem_device_link(bench_all_to_all)
+#enable_nvshmem_device_link(pplx_kernels)

@@ -257,22 +257,23 @@ def _worker_bench_all_to_all(
     out_dtype = getattr(torch, out_dtype_str)
     assert isinstance(in_dtype, torch.dtype)
     configs = [
-        # V2-Lite:  64 Experts, 6 Experts per Token, 2048 Hidden Dim
-        MoEConfig(64, 6, 2048, 1, in_dtype, out_dtype),
-        MoEConfig(64, 6, 2048, 4, in_dtype, out_dtype),
-        MoEConfig(64, 6, 2048, 8, in_dtype, out_dtype),
-        MoEConfig(64, 6, 2048, 16, in_dtype, out_dtype),
-        MoEConfig(64, 6, 2048, 32, in_dtype, out_dtype),
-        MoEConfig(64, 6, 2048, 64, in_dtype, out_dtype),
-        MoEConfig(64, 6, 2048, 128, in_dtype, out_dtype),
-        # R1     : 256 Experts, 8 Experts per Token, 7168 Hidden Dim
-        MoEConfig(256, 8, 7168, 1, in_dtype, out_dtype),
-        MoEConfig(256, 8, 7168, 4, in_dtype, out_dtype),
-        MoEConfig(256, 8, 7168, 8, in_dtype, out_dtype),
-        MoEConfig(256, 8, 7168, 16, in_dtype, out_dtype),
-        MoEConfig(256, 8, 7168, 32, in_dtype, out_dtype),
-        MoEConfig(256, 8, 7168, 64, in_dtype, out_dtype),
+        ## V2-Lite:  64 Experts, 6 Experts per Token, 2048 Hidden Dim
+        #MoEConfig(64, 6, 2048, 1, in_dtype, out_dtype),
+        #MoEConfig(64, 6, 2048, 4, in_dtype, out_dtype),
+        #MoEConfig(64, 6, 2048, 8, in_dtype, out_dtype),
+        #MoEConfig(64, 6, 2048, 16, in_dtype, out_dtype),
+        #MoEConfig(64, 6, 2048, 32, in_dtype, out_dtype),
+        #MoEConfig(64, 6, 2048, 64, in_dtype, out_dtype),
+        #MoEConfig(64, 6, 2048, 128, in_dtype, out_dtype),
+        ## R1     : 256 Experts, 8 Experts per Token, 7168 Hidden Dim
+        #MoEConfig(256, 8, 7168, 1, in_dtype, out_dtype),
+        #MoEConfig(256, 8, 7168, 4, in_dtype, out_dtype),
+        #MoEConfig(256, 8, 7168, 8, in_dtype, out_dtype),
+        #MoEConfig(256, 8, 7168, 16, in_dtype, out_dtype),
+        #MoEConfig(256, 8, 7168, 32, in_dtype, out_dtype),
+        #MoEConfig(256, 8, 7168, 64, in_dtype, out_dtype),
         MoEConfig(256, 8, 7168, 128, in_dtype, out_dtype),
+        #MoEConfig(256, 8, 7168, 8192, in_dtype, out_dtype),
     ]
 
     header = [

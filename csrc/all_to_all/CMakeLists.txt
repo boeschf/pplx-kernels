@@ -19,6 +19,7 @@ target_link_libraries(all_to_all_intranode_lib PUBLIC
 )
 target_link_libraries(all_to_all_intranode_lib INTERFACE
     nvshmem::nvshmem_host
+    nvshmem::nvshmem_device
 )
 target_include_directories(all_to_all_intranode_lib PRIVATE ${NVSHMEM_INCLUDE_DIR})
 set_cuda_compile_options(all_to_all_intranode_lib)
@@ -34,6 +35,7 @@ target_link_libraries(all_to_all_internode_lib PUBLIC
 )
 target_link_libraries(all_to_all_internode_lib INTERFACE
     nvshmem::nvshmem_host
+    nvshmem::nvshmem_device
 )
 target_include_directories(all_to_all_internode_lib PRIVATE ${NVSHMEM_INCLUDE_DIR})
 set_cuda_compile_options(all_to_all_internode_lib)
@@ -51,6 +53,7 @@ if(WITH_TESTS)
         CUDA::cuda_driver
         MPI::MPI_CXX
         nvshmem::nvshmem_host
+        nvshmem::nvshmem_device
     )
     set_cuda_compile_options(test_all_to_all)
     add_test(NAME AllToAllTest
@@ -70,5 +73,6 @@ if (WITH_BENCHMARKS)
         CUDA::cuda_driver
         MPI::MPI_CXX
         nvshmem::nvshmem_host
+        nvshmem::nvshmem_device
     )
 endif()
